@@ -1,7 +1,7 @@
 'use server';
 /**
  * @fileOverview A Genkit flow for generating a comprehensive startup blueprint.
- * Optimized for first-time founders with Class 5 level English and strict formatting.
+ * Optimized for first-time founders with detailed paragraph output and professional structure.
  */
 
 import {ai} from '@/ai/genkit';
@@ -39,55 +39,40 @@ const blueprintPrompt = ai.definePrompt({
   name: 'blueprintGeneratorPrompt',
   input: {schema: IdeaSubmissionInputSchema},
   output: {schema: BlueprintOutputSchema},
-  prompt: `You are IdeaForge, an elite Startup Consultant.
-Task: Turn this idea: "{{{businessIdea}}}" into a 7-module startup plan.
+  prompt: `You are IdeaForge, an elite Startup Consultant. 
+Task: Turn this idea: "{{{businessIdea}}}" into a professional 7-module startup plan.
 
-### STRICT FORMATTING RULES (MANDATORY):
-1. **Language**: Use very simple, basic English (Class 5 level). No big words.
-2. **No Paragraphs**: Never write long blocks of text. Use ONLY bullet points.
-3. **Structure**: Every point MUST start with a **BOLD HEADING** followed by a colon.
-4. **Clutter-Free**: Every single point must be under 15 words.
-5. **Spacing**: You MUST use a Double Line Break (Press Enter twice) after every single point.
-6. **Bullets**: Use the * symbol for every point.
+### RULES FOR CONTENT:
+1. **Language**: Use very simple English (Class 5 level). No big words or business talk.
+2. **Format**: Use detailed paragraphs. Do not use short lists or simple bullet points only. Explain the "why" and "how" deeply.
+3. **Headings**: Use **BOLD HEADINGS** followed by a colon for main points within the paragraphs.
+4. **Detail**: Aim for robust, informative sections. Each module should be around 150-250 words of solid advice.
+5. **Spacing**: Use normal paragraph spacing. No extra double line breaks between lines.
 
 ### MODULE REQUIREMENTS:
 
 #### 1. 💡 The Idea (Product) [Key: "idea"]
-* **What is it**: Explain the product in 2 simple lines.
-* **The Benefit**: One simple reason why people will love it.
-* **The Pitch**: A 3-sentence simple talk for a friend.
+Explain what the product is exactly. Describe the main problem it solves and why it is special. Write a simple story about how someone uses it.
 
 #### 2. 👥 The Crowd (Market) [Key: "crowd"]
-* **Who needs it**: Describe the main group of people.
-* **Size**: Tell me if it is thousands or millions.
-* **Competitors**: Name 2 big rivals and why we win.
+Describe the people who will buy this. Tell me how many of them are out there. Name 2 big rivals and explain why our simple version is actually better for normal people.
 
 #### 3. 🗺️ The Plan (Strategy) [Key: "plan"]
-* **Day 1 to 15**: One simple task to start now.
-* **Month 1**: The main thing to build first.
-* **Year 1 Goal**: The #1 target to stay in business.
+Give a step-by-step plan for the first year. Start with the first 15 days, then the first month. Explain what the "big win" looks like after one year.
 
 #### 4. ⚠️ The Warning (Risk) [Key: "warning"]
-* **Big Risk**: The #1 reason this might fail.
-* **The Fix**: How to stop that risk early.
-* **Difficulty**: Rate it 1 to 10 with a reason.
+Tell me the 2 biggest reasons this might fail. Don't be shy. Explain exactly how to stop these bad things from happening. Rate the difficulty from 1 to 10.
 
 #### 5. 💰 Profit (Financials) [Key: "profit"]
-* **Revenue 1**: The first way to make money.
-* **Revenue 2**: The second way to make money.
-* **Costs**: The 3 biggest things to pay for.
-* **Price**: Suggest a Low and High price.
+Explain exactly how we make money. List 2 or 3 ways. Tell me the big things we need to pay for. Suggest a simple "Basic" price and a "Premium" price.
 
 #### 6. 🚀 Growth (GTM) [Key: "growth"]
-* **First Users**: How to get 100 users for free.
-* **Best App**: The #1 social media app to use.
-* **Viral Trick**: One way users will tell friends.
+How do we find the first 100 users without spending money? Which social media apps are the best and why? Give a secret trick to make users tell their friends.
 
 #### 7. 🏆 Decision (Verdict) [Key: "decision"]
-* **Final Answer**: A clear 'Yes' or 'No'.
-* **Advice**: One last simple tip for the founder.
+Give a clear 'Yes' or 'No'. Provide one last piece of friendly, honest advice for the founder to keep them going.
 
-Each key in the JSON should contain ONLY the formatted markdown bullet points for that module. Ensure every point is under 15 words and followed by a double line break.`,
+Each key in the JSON should contain ONLY the detailed markdown paragraphs for that module. Ensure the English is simple but the advice is deep.`,
 });
 
 // Flow definition

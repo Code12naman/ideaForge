@@ -36,27 +36,27 @@
   }
 }
 
-/* Custom Prose for simplified blueprint reading */
+/* Professional Prose for detailed blueprint reading */
 .prose {
-  @apply text-foreground/90;
+  @apply text-foreground/90 max-w-none;
 }
 
 .prose p {
-  @apply mb-4 leading-relaxed;
+  @apply mb-4 leading-relaxed text-base md:text-lg;
 }
 
 .prose ul {
-  @apply list-none p-0 m-0;
+  @apply list-disc pl-5 mb-4 space-y-2;
 }
 
 .prose li {
-  @apply mb-6 text-lg; /* Large gap between points as requested */
+  @apply text-base md:text-lg;
 }
 
 .prose strong {
-  @apply text-primary font-black uppercase tracking-tight;
+  @apply text-primary font-bold;
 }
 
 .prose h1, .prose h2, .prose h3 {
-  @apply font-headline font-black text-primary mb-6;
+  @apply font-headline font-black text-primary mb-4 mt-6;
 }
