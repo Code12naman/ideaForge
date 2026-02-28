@@ -1,7 +1,7 @@
 'use server';
 /**
- * @fileOverview A Genkit flow for generating a comprehensive startup blueprint.
- * Optimized for first-time founders with detailed paragraph-only output (at least 3 paragraphs per module).
+ * @fileOverview A Genkit flow for generating a structured startup blueprint.
+ * Optimized for first-time founders with a specific, point-based template.
  */
 
 import {ai} from '@/ai/genkit';
@@ -11,7 +11,7 @@ import {z} from 'genkit';
 const IdeaSubmissionInputSchema = z.object({
   businessIdea: z
     .string()
-    .describe('A 1-2 line business idea to generate a comprehensive startup blueprint for.'),
+    .describe('A 1-2 line business idea to generate a structured startup blueprint for.'),
 });
 export type IdeaSubmissionInput = z.infer<typeof IdeaSubmissionInputSchema>;
 
@@ -23,7 +23,7 @@ const BlueprintOutputSchema = z.object({
   warning: z.string().describe("Module 4: The Warning (Risk)"),
   profit: z.string().describe("Module 5: Profit (Financials)"),
   growth: z.string().describe("Module 6: Growth (GTM)"),
-  decision: z.string().describe("Module 7: Decision (Verdict)"),
+  decision: z.string().describe("Module 7: Verdict (Decision)"),
 });
 export type BlueprintOutput = z.infer<typeof BlueprintOutputSchema>;
 
@@ -39,41 +39,51 @@ const blueprintPrompt = ai.definePrompt({
   name: 'blueprintGeneratorPrompt',
   input: {schema: IdeaSubmissionInputSchema},
   output: {schema: BlueprintOutputSchema},
-  prompt: `You are IdeaForge, an elite Startup Consultant. 
-Task: Turn this idea: "{{{businessIdea}}}" into a professional 7-module startup plan.
+  prompt: `You are IdeaForge, a professional Startup Architect. 
+Task: Turn this idea: "{{{businessIdea}}}" into a 7-module startup plan.
 
-### RULES FOR CONTENT:
-1. **Language**: Use very simple English (Class 5 level). No big words or business talk.
-2. **Format**: Use ONLY detailed paragraphs. Do NOT use bullet points, lists, or short sentences. 
-3. **Quantity**: You MUST write at least 3 distinct paragraphs for every single module.
-4. **Headings**: Use **BOLD HEADINGS** followed by a colon for main points within the paragraphs.
-5. **Detail**: Aim for robust, informative sections. Each module should be around 250-300 words of solid advice.
-6. **Spacing**: Use normal paragraph spacing. Ensure the content feels like a professional narrative report.
+STRICT FORMATTING RULES:
+1. **Language**: Use very simple, basic English. No difficult words.
+2. **Bold Headings**: Every point must start with a Bold Label followed by a colon (e.g., **Label Name:**).
+3. **Structure**: Follow the exact template provided below for each module.
 
-### MODULE REQUIREMENTS:
+### MODULE TEMPLATES:
 
 #### 1. 💡 The Idea (Product) [Key: "idea"]
-Write 3 paragraphs explaining what the product is. Start with the core problem. Then describe the solution in detail. Finally, tell a story about how a customer uses it to make their life better.
+**Simple Summary:** [Explain the idea in 2 short lines]
+**The Main Benefit:** [Why will people use this?]
+**The Pitch:** [3 short sentences for an investor]
 
 #### 2. 👥 The Crowd (Market) [Key: "crowd"]
-Write 3 paragraphs about the users. Describe who they are and why they are frustrated right now. Explain why existing big companies are too slow or too expensive for them. Describe the size of the opportunity in simple numbers.
+**How Many People?:** [Simple guess of how big the market is]
+**The Rivals:** [List 2-3 competitors and why we are better]
+**Our Edge:** [Why can't others copy us easily?]
 
 #### 3. 🗺️ The Plan (Strategy) [Key: "plan"]
-Write 3 paragraphs on the timeline. Detail the first 15 days of setup and research. Describe the next 30 days of building and testing. Finally, explain the long-term vision for the end of the first year.
+**First 15 Days:** [The first 3 things to do]
+**First Month:** [The next big step]
+**The Big Goal:** [Where to be in 1 year?]
 
 #### 4. ⚠️ The Warning (Risk) [Key: "warning"]
-Write 3 paragraphs about potential failure. Be honest about the biggest danger, like lack of users or tech issues. Explain exactly what the founder must do to prevent these mistakes. Give a simple difficulty score and explain why you gave it.
+**Main Risk:** [What is the #1 thing that can fail?]
+**The Fix:** [How we will solve this problem]
+**Difficulty:** [Rate 1-10 with a short reason]
 
 #### 5. 💰 Profit (Financials) [Key: "profit"]
-Write 3 paragraphs on money. Explain the primary way you will charge customers. Describe the main costs you will face, like servers or marketing. Suggest a simple pricing strategy that feels fair to a normal user.
+**Ways to Earn:** [List 2 ways this business makes money]
+**Main Costs:** [What are the 2-3 biggest things we must pay for?]
+**Simple Price:** [Give one 'Basic' and one 'Pro' price]
 
 #### 6. 🚀 Growth (GTM) [Key: "growth"]
-Write 3 paragraphs on finding customers. Explain how to find the first 10 fans without spending a single dollar. Describe which social media platforms fit this idea best. Explain how to make the product so good that users naturally tell their friends.
+**First 100 Users:** [One simple way to get people to try it]
+**Social Media:** [Which 2 apps to use and why]
+**The Secret Hack:** [One trick to make the product grow faster]
 
-#### 7. 🏆 Decision (Verdict) [Key: "decision"]
-Write 3 paragraphs of final advice. Give a clear "Yes" or "No" verdict based on the market. Provide deep encouragement and one specific secret tip for the founder to stay motivated when things get hard.
+#### 7. 🏆 Verdict (Decision) [Key: "decision"]
+**Final Answer:** [Say 'YES' or 'NO']
+**Final Tip:** [One last simple advice for the founder]
 
-Each key in the JSON should contain ONLY the detailed paragraphs for that module. Ensure every module has at least 3 paragraphs.`,
+Each key in the JSON should contain ONLY the formatted content for that specific module. Keep responses concise and focused.`,
 });
 
 // Flow definition
