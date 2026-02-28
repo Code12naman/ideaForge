@@ -19,30 +19,26 @@ export function BlueprintViewer({ blueprint, originalIdea }: BlueprintViewerProp
     const fullReport = `
 # IdeaForge Startup Blueprint: ${originalIdea}
 
-## Module 1: Product Analysis
-${blueprint.productAnalysis}
+## 💡 Module 1: The Idea
+${blueprint.idea}
 
-## Module 2: Market & Competition
-${blueprint.marketAndCompetition}
+## 👥 Module 2: The Crowd
+${blueprint.crowd}
 
-## Module 3: Business Strategy
-${blueprint.businessStrategy}
+## 🗺️ Module 3: The Plan
+${blueprint.plan}
 
-## Module 4: Risk & Feasibility
-${blueprint.riskAndFeasibility}
+## ⚠️ Module 4: The Warning
+${blueprint.warning}
 
-## Module 5: Technical Architecture
-${blueprint.technicalArchitecture}
+## 💰 Module 5: Profit
+${blueprint.profit}
 
-## Module 6: Frontend Blueprint
-${blueprint.frontendBlueprint}
+## 🚀 Module 6: Growth
+${blueprint.growth}
 
-## Module 7: Backend & Logic
-${blueprint.backendAndLogic}
-
----
-## Founder's Verdict
-${blueprint.foundersVerdict}
+## 🏆 Module 7: Decision
+${blueprint.decision}
     `.trim();
 
     const blob = new Blob([fullReport], { type: 'text/markdown' });
@@ -57,24 +53,23 @@ ${blueprint.foundersVerdict}
   };
 
   const modules = [
-    { id: "product", label: "Product", content: blueprint.productAnalysis, icon: "💡" },
-    { id: "market", label: "Market", content: blueprint.marketAndCompetition, icon: "📊" },
-    { id: "business", label: "Strategy", content: blueprint.businessStrategy, icon: "💰" },
-    { id: "risk", label: "Risk", content: blueprint.riskAndFeasibility, icon: "🛡️" },
-    { id: "tech", label: "Stack", content: blueprint.technicalArchitecture, icon: "⚙️" },
-    { id: "frontend", label: "Frontend", content: blueprint.frontendBlueprint, icon: "🎨" },
-    { id: "backend", label: "Backend", content: blueprint.backendAndLogic, icon: "🧠" },
-    { id: "verdict", label: "Verdict", content: blueprint.foundersVerdict, icon: "🏆" },
+    { id: "idea", label: "The Idea", content: blueprint.idea, icon: "💡" },
+    { id: "crowd", label: "The Crowd", content: blueprint.crowd, icon: "👥" },
+    { id: "plan", label: "The Plan", content: blueprint.plan, icon: "🗺️" },
+    { id: "warning", label: "The Warning", content: blueprint.warning, icon: "⚠️" },
+    { id: "profit", label: "Profit", content: blueprint.profit, icon: "💰" },
+    { id: "growth", label: "Growth", content: blueprint.growth, icon: "🚀" },
+    { id: "decision", label: "Decision", content: blueprint.decision, icon: "🏆" },
   ]
 
   return (
     <div className="w-full max-w-7xl mx-auto space-y-8 animate-in fade-in zoom-in-95 duration-700">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b pb-6">
         <div>
-          <h2 className="text-3xl font-bold font-headline text-primary">Startup Blueprint</h2>
+          <h2 className="text-3xl font-bold font-headline text-primary">Startup Architect Plan</h2>
           <p className="text-muted-foreground flex items-center gap-2 mt-1">
             <CheckCircle2 className="h-4 w-4 text-accent" />
-            Analysis complete for: <span className="italic font-medium text-primary/80">"{originalIdea.substring(0, 60)}{originalIdea.length > 60 ? '...' : ''}"</span>
+            Simple plan ready for: <span className="italic font-medium text-primary/80">"{originalIdea.substring(0, 60)}{originalIdea.length > 60 ? '...' : ''}"</span>
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -89,7 +84,7 @@ ${blueprint.foundersVerdict}
         </div>
       </div>
 
-      <Tabs defaultValue="product" className="w-full">
+      <Tabs defaultValue="idea" className="w-full">
         <div className="flex items-center justify-center w-full mb-8">
           <TabsList className="bg-secondary/50 p-1 h-auto flex flex-wrap justify-center gap-1 border border-primary/10 rounded-2xl">
             {modules.map((m) => (
@@ -111,14 +106,13 @@ ${blueprint.foundersVerdict}
               <CardContent className="p-0">
                 <div className="p-4 bg-primary text-primary-foreground font-bold flex items-center gap-2">
                   <FileText className="h-5 w-5" />
-                  Table of Contents
+                  Quick Links
                 </div>
                 <div className="divide-y">
                   {modules.map((m) => (
                     <button
                       key={m.id}
                       onClick={() => {
-                        // This just syncs the tab view
                         const tabTrigger = document.querySelector(`[data-value="${m.id}"]`) as HTMLElement;
                         tabTrigger?.click();
                       }}
@@ -147,8 +141,8 @@ ${blueprint.foundersVerdict}
                           {m.icon}
                         </div>
                         <div>
-                          <h3 className="text-2xl font-bold font-headline text-primary">{m.label} Module</h3>
-                          <p className="text-sm text-muted-foreground">Detailed analytical breakdown by IdeaForge Engine</p>
+                          <h3 className="text-2xl font-bold font-headline text-primary">{m.label} Section</h3>
+                          <p className="text-sm text-muted-foreground">Easy-to-follow advice from IdeaForge</p>
                         </div>
                       </div>
                       <MarkdownRenderer content={m.content} />
