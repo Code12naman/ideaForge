@@ -116,7 +116,7 @@ ${blueprint.decision}
                         const tabTrigger = document.querySelector(`[data-value="${m.id}"]`) as HTMLElement;
                         tabTrigger?.click();
                       }}
-                      className="w-full flex items-center justify-between p-4 hover:bg-secondary transition-colors text-sm font-medium group"
+                      className="w-full flex items-center justify-between p-4 hover:bg-secondary transition-colors text-sm font-medium group text-left"
                     >
                       <span className="flex items-center gap-2">
                         <span className="opacity-70">{m.icon}</span>
@@ -130,27 +130,27 @@ ${blueprint.decision}
             </Card>
           </div>
 
-          <div className="lg:col-span-3">
-            <ScrollArea className="h-full">
-              {modules.map((m) => (
-                <TabsContent key={m.id} value={m.id} className="mt-0">
-                  <Card className="border-none shadow-2xl bg-white rounded-3xl">
-                    <CardContent className="p-10">
-                      <div className="flex items-center gap-3 mb-8 border-b pb-6">
-                        <div className="h-14 w-14 rounded-2xl bg-secondary flex items-center justify-center text-3xl shadow-inner">
-                          {m.icon}
-                        </div>
-                        <div>
-                          <h3 className="text-2xl font-bold font-headline text-primary">{m.label} Section</h3>
-                          <p className="text-sm text-muted-foreground">Easy-to-follow advice from IdeaForge</p>
-                        </div>
+          <div className="lg:col-span-3 min-h-[600px]">
+            {modules.map((m) => (
+              <TabsContent key={m.id} value={m.id} className="mt-0 focus-visible:outline-none">
+                <Card className="border-none shadow-2xl bg-white rounded-3xl overflow-hidden">
+                  <CardContent className="p-10">
+                    <div className="flex items-center gap-3 mb-8 border-b pb-6">
+                      <div className="h-14 w-14 rounded-2xl bg-secondary flex items-center justify-center text-3xl shadow-inner">
+                        {m.icon}
                       </div>
-                      <MarkdownRenderer content={m.content} />
-                    </CardContent>
-                  </Card>
-                </TabsContent>
-              ))}
-            </ScrollArea>
+                      <div>
+                        <h3 className="text-2xl font-bold font-headline text-primary">{m.label} Section</h3>
+                        <p className="text-sm text-muted-foreground">Detailed advice from IdeaForge</p>
+                      </div>
+                    </div>
+                    <ScrollArea className="h-[500px] w-full pr-4">
+                      <MarkdownRenderer content={m.content || "*Generating content...*"} />
+                    </ScrollArea>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+            ))}
           </div>
         </div>
       </Tabs>
