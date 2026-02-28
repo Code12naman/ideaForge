@@ -23,7 +23,7 @@
     --border: 220 20% 85%;
     --input: 220 20% 85%;
     --ring: 220 60% 35%;
-    --radius: 0.75rem;
+    --radius: 1rem;
   }
 }
 
@@ -32,51 +32,31 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-body;
+    @apply bg-background text-foreground font-body antialiased;
   }
 }
 
+/* Custom Prose for simplified blueprint reading */
 .prose {
   @apply text-foreground/90;
 }
 
-.prose h1, .prose h2, .prose h3 {
-  @apply font-headline font-bold text-primary mt-8 mb-4 border-b pb-2 border-primary/10;
-}
-
 .prose p {
-  @apply mb-6 leading-relaxed text-lg;
+  @apply mb-4 leading-relaxed;
 }
 
-.prose ul, .prose ol {
-  @apply mb-8 space-y-4;
+.prose ul {
+  @apply list-none p-0 m-0;
 }
 
 .prose li {
-  @apply relative pl-8 text-lg;
-}
-
-.prose li::before {
-  content: "•";
-  @apply absolute left-0 text-accent font-bold;
+  @apply mb-6 text-lg; /* Large gap between points as requested */
 }
 
 .prose strong {
-  @apply text-primary font-black;
+  @apply text-primary font-black uppercase tracking-tight;
 }
 
-.prose table {
-  @apply w-full border-collapse my-8 text-sm overflow-hidden rounded-xl border;
-}
-
-.prose th, .prose td {
-  @apply border border-border p-4 text-left;
-}
-
-.prose th {
-  @apply bg-muted font-bold text-primary;
-}
-
-.prose hr {
-  @apply my-12 border-border;
+.prose h1, .prose h2, .prose h3 {
+  @apply font-headline font-black text-primary mb-6;
 }

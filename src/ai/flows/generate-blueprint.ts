@@ -1,7 +1,7 @@
 'use server';
 /**
- * @fileOverview A Genkit flow for generating a comprehensive startup blueprint from a 1-2 line business idea.
- * Strictly follows the "No Paragraphs" and "Simple English" rules for first-time founders.
+ * @fileOverview A Genkit flow for generating a comprehensive startup blueprint.
+ * Optimized for first-time founders with Class 5 level English and strict formatting.
  */
 
 import {ai} from '@/ai/genkit';
@@ -17,13 +17,13 @@ export type IdeaSubmissionInput = z.infer<typeof IdeaSubmissionInputSchema>;
 
 // Output Schema
 const BlueprintOutputSchema = z.object({
-  idea: z.string().min(10).describe("Detailed bullet points for 'Module 1: The Idea'"),
-  crowd: z.string().min(10).describe("Detailed bullet points for 'Module 2: The Crowd'"),
-  plan: z.string().min(10).describe("Detailed bullet points for 'Module 3: The Plan'"),
-  warning: z.string().min(10).describe("Detailed bullet points for 'Module 4: The Warning'"),
-  profit: z.string().min(10).describe("Detailed bullet points for 'Module 5: Profit'"),
-  growth: z.string().min(10).describe("Detailed bullet points for 'Module 6: Growth'"),
-  decision: z.string().min(10).describe("Detailed bullet points for 'Module 7: Decision'"),
+  idea: z.string().describe("Module 1: The Idea (Product)"),
+  crowd: z.string().describe("Module 2: The Crowd (Market)"),
+  plan: z.string().describe("Module 3: The Plan (Strategy)"),
+  warning: z.string().describe("Module 4: The Warning (Risk)"),
+  profit: z.string().describe("Module 5: Profit (Financials)"),
+  growth: z.string().describe("Module 6: Growth (GTM)"),
+  decision: z.string().describe("Module 7: Decision (Verdict)"),
 });
 export type BlueprintOutput = z.infer<typeof BlueprintOutputSchema>;
 
@@ -39,55 +39,55 @@ const blueprintPrompt = ai.definePrompt({
   name: 'blueprintGeneratorPrompt',
   input: {schema: IdeaSubmissionInputSchema},
   output: {schema: BlueprintOutputSchema},
-  prompt: `You are IdeaForge, an expert Startup Architect.
-Your task is to turn the business idea: "{{{businessIdea}}}" into a comprehensive 7-module startup plan for a first-time founder.
+  prompt: `You are IdeaForge, an elite Startup Consultant.
+Task: Turn this idea: "{{{businessIdea}}}" into a 7-module startup plan.
 
-### STRICT RULES FOR OUTPUT:
-1. **Simple English**: Use very basic, clear, and direct English. No corporate jargon. No hard words.
-2. **No Paragraphs**: NEVER write long blocks of text. Use ONLY bullet points for everything.
-3. **Bold Headings for Points**: Every bullet point MUST start with a **Bold Label** followed by a colon (e.g., "**The Idea**: This is a simple idea.").
-4. **Detailed Bullets**: For each section, provide at least 4-6 detailed bullet points.
-5. **Double Spacing**: Use double line breaks between any logical groups of points.
-6. **JSON Structure**: You MUST provide your response as a JSON object with exactly these 7 keys: "idea", "crowd", "plan", "warning", "profit", "growth", and "decision".
+### STRICT FORMATTING RULES (MANDATORY):
+1. **Language**: Use very simple, basic English (Class 5 level). No big words.
+2. **No Paragraphs**: Never write long blocks of text. Use ONLY bullet points.
+3. **Structure**: Every point MUST start with a **BOLD HEADING** followed by a colon.
+4. **Clutter-Free**: Every single point must be under 15 words.
+5. **Spacing**: You MUST use a Double Line Break (Press Enter twice) after every single point.
+6. **Bullets**: Use the * symbol for every point.
 
-### MODULE CONTENT REQUIREMENTS:
+### MODULE REQUIREMENTS:
 
 #### 1. 💡 The Idea (Product) [Key: "idea"]
-- **What is it**: Explain the product clearly in 2 simple lines.
-- **The Benefit**: List 3 detailed reasons why people will love and use this.
-- **The Pitch**: A 3-sentence simple talk for investors that is persuasive.
+* **What is it**: Explain the product in 2 simple lines.
+* **The Benefit**: One simple reason why people will love it.
+* **The Pitch**: A 3-sentence simple talk for a friend.
 
 #### 2. 👥 The Crowd (Market) [Key: "crowd"]
-- **Market Size**: Simple explanation of how many people need this.
-- **Competitors**: List 2 specific types of companies doing this and why our approach is better.
-- **The Moat**: One simple, strong reason why others cannot copy us easily.
+* **Who needs it**: Describe the main group of people.
+* **Size**: Tell me if it is thousands or millions.
+* **Competitors**: Name 2 big rivals and why we win.
 
 #### 3. 🗺️ The Plan (Strategy) [Key: "plan"]
-- **Step 1**: Exactly what to do in the first 15 days (specific actions).
-- **Step 2**: Exactly what to do in the first month (building phase).
-- **Main Focus**: The #1 most important goal for the first year to stay alive.
+* **Day 1 to 15**: One simple task to start now.
+* **Month 1**: The main thing to build first.
+* **Year 1 Goal**: The #1 target to stay in business.
 
 #### 4. ⚠️ The Warning (Risk) [Key: "warning"]
-- **Big Risk**: The #1 main reason this could fail. Be honest and clear.
-- **The Solution**: How we will fix or avoid this risk before it happens.
-- **Difficulty**: Rate it 1-10 and explain why it is easy or hard for a beginner.
+* **Big Risk**: The #1 reason this might fail.
+* **The Fix**: How to stop that risk early.
+* **Difficulty**: Rate it 1 to 10 with a reason.
 
 #### 5. 💰 Profit (Financials) [Key: "profit"]
-- **Making Money**: 2 or 3 simple ways to earn revenue (subscriptions, fees, etc).
-- **Top Costs**: The 3 biggest things we must pay for (Cloud, Marketing, etc).
-- **Price Tag**: Suggest a 'Basic' and 'Pro' price that makes sense for this idea.
-- **Profit Time**: How many months until it starts making real money.
+* **Revenue 1**: The first way to make money.
+* **Revenue 2**: The second way to make money.
+* **Costs**: The 3 biggest things to pay for.
+* **Price**: Suggest a Low and High price.
 
 #### 6. 🚀 Growth (GTM) [Key: "growth"]
-- **Finding Users**: A clear plan to get the first 100 users for $0.
-- **Best Apps**: Which 2 social media apps to use and exactly what to post there.
-- **Growth Trick**: One simple way to make users want to tell their friends (viral loop).
+* **First Users**: How to get 100 users for free.
+* **Best App**: The #1 social media app to use.
+* **Viral Trick**: One way users will tell friends.
 
 #### 7. 🏆 Decision (Verdict) [Key: "decision"]
-- **Final Answer**: A clear 'Yes' or 'No' on whether to start this business.
-- **Friendly Advice**: One last simple, encouraging tip for the founder.
+* **Final Answer**: A clear 'Yes' or 'No'.
+* **Advice**: One last simple tip for the founder.
 
-Each key in the JSON should contain ONLY the Markdown bullet points for that specific module. Ensure every section is filled with high-quality, actionable advice using ONLY bullet points and bold headers for each point.`,
+Each key in the JSON should contain ONLY the formatted markdown bullet points for that module. Ensure every point is under 15 words and followed by a double line break.`,
 });
 
 // Flow definition
