@@ -1,7 +1,7 @@
 'use server';
 /**
  * @fileOverview A Genkit flow for generating a comprehensive startup blueprint from a 1-2 line business idea.
- * Updated with a strict "Structured & Easy" Master Prompt for deep, detailed module output.
+ * Strictly follows the "No Paragraphs" and "Simple English" rules for first-time founders.
  */
 
 import {ai} from '@/ai/genkit';
@@ -17,13 +17,13 @@ export type IdeaSubmissionInput = z.infer<typeof IdeaSubmissionInputSchema>;
 
 // Output Schema
 const BlueprintOutputSchema = z.object({
-  idea: z.string().min(10).describe("Detailed markdown for 'Module 1: The Idea'"),
-  crowd: z.string().min(10).describe("Detailed markdown for 'Module 2: The Crowd'"),
-  plan: z.string().min(10).describe("Detailed markdown for 'Module 3: The Plan'"),
-  warning: z.string().min(10).describe("Detailed markdown for 'Module 4: The Warning'"),
-  profit: z.string().min(10).describe("Detailed markdown for 'Module 5: Profit'"),
-  growth: z.string().min(10).describe("Detailed markdown for 'Module 6: Growth'"),
-  decision: z.string().min(10).describe("Detailed markdown for 'Module 7: Decision'"),
+  idea: z.string().min(10).describe("Detailed bullet points for 'Module 1: The Idea'"),
+  crowd: z.string().min(10).describe("Detailed bullet points for 'Module 2: The Crowd'"),
+  plan: z.string().min(10).describe("Detailed bullet points for 'Module 3: The Plan'"),
+  warning: z.string().min(10).describe("Detailed bullet points for 'Module 4: The Warning'"),
+  profit: z.string().min(10).describe("Detailed bullet points for 'Module 5: Profit'"),
+  growth: z.string().min(10).describe("Detailed bullet points for 'Module 6: Growth'"),
+  decision: z.string().min(10).describe("Detailed bullet points for 'Module 7: Decision'"),
 });
 export type BlueprintOutput = z.infer<typeof BlueprintOutputSchema>;
 
@@ -40,25 +40,26 @@ const blueprintPrompt = ai.definePrompt({
   input: {schema: IdeaSubmissionInputSchema},
   output: {schema: BlueprintOutputSchema},
   prompt: `You are IdeaForge, an expert Startup Architect.
-Your task is to turn the business idea: "{{{businessIdea}}}" into a comprehensive, detailed 7-module startup plan for a first-time founder.
+Your task is to turn the business idea: "{{{businessIdea}}}" into a comprehensive 7-module startup plan for a first-time founder.
 
-### STICK TO THESE RULES:
+### STRICT RULES FOR OUTPUT:
 1. **Simple English**: Use very basic, clear, and direct English. No corporate jargon. No hard words.
-2. **Detailed Content**: For each module, provide at least 4-6 detailed bullet points. Do NOT just list headers. Each point must explain "How" or "Why".
-3. **Format**: Use Bold Headings and Bullet Points.
-4. **Spacing**: Use double line breaks between sections.
-5. **JSON Structure**: You MUST provide your response as a JSON object with exactly these 7 keys: "idea", "crowd", "plan", "warning", "profit", "growth", and "decision".
+2. **No Paragraphs**: NEVER write long blocks of text. Use ONLY bullet points for everything.
+3. **Bold Headings for Points**: Every bullet point MUST start with a **Bold Label** followed by a colon (e.g., "**The Idea**: This is a simple idea.").
+4. **Detailed Bullets**: For each section, provide at least 4-6 detailed bullet points.
+5. **Double Spacing**: Use double line breaks between any logical groups of points.
+6. **JSON Structure**: You MUST provide your response as a JSON object with exactly these 7 keys: "idea", "crowd", "plan", "warning", "profit", "growth", and "decision".
 
 ### MODULE CONTENT REQUIREMENTS:
 
 #### 1. 💡 The Idea (Product) [Key: "idea"]
-- **What is it?**: 2 simple lines explaining the product clearly.
-- **The Benefit**: 3 detailed reasons why people will love and use this.
+- **What is it**: Explain the product clearly in 2 simple lines.
+- **The Benefit**: List 3 detailed reasons why people will love and use this.
 - **The Pitch**: A 3-sentence simple talk for investors that is persuasive.
 
 #### 2. 👥 The Crowd (Market) [Key: "crowd"]
-- **Market Size**: Simple explanation of how many people need this and why the market is growing.
-- **Competitors**: List 2 specific types of companies doing this and exactly why our approach is better.
+- **Market Size**: Simple explanation of how many people need this.
+- **Competitors**: List 2 specific types of companies doing this and why our approach is better.
 - **The Moat**: One simple, strong reason why others cannot copy us easily.
 
 #### 3. 🗺️ The Plan (Strategy) [Key: "plan"]
@@ -75,6 +76,7 @@ Your task is to turn the business idea: "{{{businessIdea}}}" into a comprehensiv
 - **Making Money**: 2 or 3 simple ways to earn revenue (subscriptions, fees, etc).
 - **Top Costs**: The 3 biggest things we must pay for (Cloud, Marketing, etc).
 - **Price Tag**: Suggest a 'Basic' and 'Pro' price that makes sense for this idea.
+- **Profit Time**: How many months until it starts making real money.
 
 #### 6. 🚀 Growth (GTM) [Key: "growth"]
 - **Finding Users**: A clear plan to get the first 100 users for $0.
@@ -85,7 +87,7 @@ Your task is to turn the business idea: "{{{businessIdea}}}" into a comprehensiv
 - **Final Answer**: A clear 'Yes' or 'No' on whether to start this business.
 - **Friendly Advice**: One last simple, encouraging tip for the founder.
 
-Each key in the JSON should contain ONLY the Markdown content for that specific module. Ensure every section is filled with high-quality, actionable advice.`,
+Each key in the JSON should contain ONLY the Markdown bullet points for that specific module. Ensure every section is filled with high-quality, actionable advice using ONLY bullet points and bold headers for each point.`,
 });
 
 // Flow definition
