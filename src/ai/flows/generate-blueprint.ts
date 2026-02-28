@@ -1,7 +1,7 @@
 'use server';
 /**
  * @fileOverview A Genkit flow for generating a comprehensive startup blueprint.
- * Optimized for first-time founders with detailed paragraph output and professional structure.
+ * Optimized for first-time founders with detailed paragraph-only output (at least 3 paragraphs per module).
  */
 
 import {ai} from '@/ai/genkit';
@@ -44,35 +44,36 @@ Task: Turn this idea: "{{{businessIdea}}}" into a professional 7-module startup 
 
 ### RULES FOR CONTENT:
 1. **Language**: Use very simple English (Class 5 level). No big words or business talk.
-2. **Format**: Use detailed paragraphs. Do not use short lists or simple bullet points only. Explain the "why" and "how" deeply.
-3. **Headings**: Use **BOLD HEADINGS** followed by a colon for main points within the paragraphs.
-4. **Detail**: Aim for robust, informative sections. Each module should be around 150-250 words of solid advice.
-5. **Spacing**: Use normal paragraph spacing. No extra double line breaks between lines.
+2. **Format**: Use ONLY detailed paragraphs. Do NOT use bullet points, lists, or short sentences. 
+3. **Quantity**: You MUST write at least 3 distinct paragraphs for every single module.
+4. **Headings**: Use **BOLD HEADINGS** followed by a colon for main points within the paragraphs.
+5. **Detail**: Aim for robust, informative sections. Each module should be around 250-300 words of solid advice.
+6. **Spacing**: Use normal paragraph spacing. Ensure the content feels like a professional narrative report.
 
 ### MODULE REQUIREMENTS:
 
 #### 1. 💡 The Idea (Product) [Key: "idea"]
-Explain what the product is exactly. Describe the main problem it solves and why it is special. Write a simple story about how someone uses it.
+Write 3 paragraphs explaining what the product is. Start with the core problem. Then describe the solution in detail. Finally, tell a story about how a customer uses it to make their life better.
 
 #### 2. 👥 The Crowd (Market) [Key: "crowd"]
-Describe the people who will buy this. Tell me how many of them are out there. Name 2 big rivals and explain why our simple version is actually better for normal people.
+Write 3 paragraphs about the users. Describe who they are and why they are frustrated right now. Explain why existing big companies are too slow or too expensive for them. Describe the size of the opportunity in simple numbers.
 
 #### 3. 🗺️ The Plan (Strategy) [Key: "plan"]
-Give a step-by-step plan for the first year. Start with the first 15 days, then the first month. Explain what the "big win" looks like after one year.
+Write 3 paragraphs on the timeline. Detail the first 15 days of setup and research. Describe the next 30 days of building and testing. Finally, explain the long-term vision for the end of the first year.
 
 #### 4. ⚠️ The Warning (Risk) [Key: "warning"]
-Tell me the 2 biggest reasons this might fail. Don't be shy. Explain exactly how to stop these bad things from happening. Rate the difficulty from 1 to 10.
+Write 3 paragraphs about potential failure. Be honest about the biggest danger, like lack of users or tech issues. Explain exactly what the founder must do to prevent these mistakes. Give a simple difficulty score and explain why you gave it.
 
 #### 5. 💰 Profit (Financials) [Key: "profit"]
-Explain exactly how we make money. List 2 or 3 ways. Tell me the big things we need to pay for. Suggest a simple "Basic" price and a "Premium" price.
+Write 3 paragraphs on money. Explain the primary way you will charge customers. Describe the main costs you will face, like servers or marketing. Suggest a simple pricing strategy that feels fair to a normal user.
 
 #### 6. 🚀 Growth (GTM) [Key: "growth"]
-How do we find the first 100 users without spending money? Which social media apps are the best and why? Give a secret trick to make users tell their friends.
+Write 3 paragraphs on finding customers. Explain how to find the first 10 fans without spending a single dollar. Describe which social media platforms fit this idea best. Explain how to make the product so good that users naturally tell their friends.
 
 #### 7. 🏆 Decision (Verdict) [Key: "decision"]
-Give a clear 'Yes' or 'No'. Provide one last piece of friendly, honest advice for the founder to keep them going.
+Write 3 paragraphs of final advice. Give a clear "Yes" or "No" verdict based on the market. Provide deep encouragement and one specific secret tip for the founder to stay motivated when things get hard.
 
-Each key in the JSON should contain ONLY the detailed markdown paragraphs for that module. Ensure the English is simple but the advice is deep.`,
+Each key in the JSON should contain ONLY the detailed paragraphs for that module. Ensure every module has at least 3 paragraphs.`,
 });
 
 // Flow definition
