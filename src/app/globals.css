@@ -25,27 +25,6 @@
     --ring: 220 60% 35%;
     --radius: 0.75rem;
   }
-  .dark {
-    --background: 220 60% 5%;
-    --foreground: 210 20% 96%;
-    --card: 220 60% 8%;
-    --card-foreground: 210 20% 96%;
-    --popover: 220 60% 8%;
-    --popover-foreground: 210 20% 96%;
-    --primary: 220 60% 45%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 220 40% 15%;
-    --secondary-foreground: 210 20% 96%;
-    --muted: 220 40% 15%;
-    --muted-foreground: 220 20% 65%;
-    --accent: 189 70% 55%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 220 40% 15%;
-    --input: 220 40% 15%;
-    --ring: 220 60% 45%;
-  }
 }
 
 @layer base {
@@ -57,26 +36,47 @@
   }
 }
 
+.prose {
+  @apply text-foreground/90;
+}
+
 .prose h1, .prose h2, .prose h3 {
-  @apply font-headline font-bold text-primary mt-6 mb-4;
+  @apply font-headline font-bold text-primary mt-8 mb-4 border-b pb-2 border-primary/10;
 }
 
 .prose p {
-  @apply mb-4 leading-relaxed;
+  @apply mb-6 leading-relaxed text-lg;
+}
+
+.prose ul, .prose ol {
+  @apply mb-8 space-y-4;
+}
+
+.prose li {
+  @apply relative pl-8 text-lg;
+}
+
+.prose li::before {
+  content: "•";
+  @apply absolute left-0 text-accent font-bold;
+}
+
+.prose strong {
+  @apply text-primary font-black;
 }
 
 .prose table {
-  @apply w-full border-collapse my-6 text-sm;
+  @apply w-full border-collapse my-8 text-sm overflow-hidden rounded-xl border;
 }
 
 .prose th, .prose td {
-  @apply border border-border p-3 text-left;
+  @apply border border-border p-4 text-left;
 }
 
 .prose th {
-  @apply bg-muted/50 font-semibold;
+  @apply bg-muted font-bold text-primary;
 }
 
 .prose hr {
-  @apply my-8 border-border;
+  @apply my-12 border-border;
 }
